@@ -10,10 +10,8 @@
   document.addEventListener('pointerdown', () => {keyboardNavigation = false;});
   document.addEventListener('focusin', e => {
     if(!keyboardNavigation || e.target.closest('header') || e.target.classList.contains('skip-link'))return;
-    requestAnimationFrame(() => {
       const r=e.target.getBoundingClientRect(), top=document.querySelector('header.nav').getBoundingClientRect().bottom+16;
       if(r.top<top)window.scrollBy({top:r.top-top,behavior:'instant'});
       else if(r.bottom>innerHeight-20)window.scrollBy({top:r.bottom-innerHeight+20,behavior:'instant'});
-    });
   });
 })();
